@@ -10,3 +10,5 @@
 
 @media print{.export-options,.print-config{display:none!important}}
 @media print{.print-only .bingo-card{width:100%;max-width:var(--print-card-max-width,472px)}.print-landscape.print-count-2 .print-only.card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media print{.print-only.card-grid{gap:4mm}}
