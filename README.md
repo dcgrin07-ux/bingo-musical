@@ -30,10 +30,11 @@ El repositorio está configurado para publicar en GitHub Pages con GitHub Action
 - Biblioteca local de canciones con alta, edición, búsqueda, carga masiva y CSV.
 - Proyectos, duplicación y respaldo JSON.
 - Generación de combinaciones únicas, numeradas, sin repetir canciones dentro del cartón y con reparto aproximado equilibrado.
-- Diseño general con cuadrícula transparente y fondo opcional; exportación de PNG, ZIP de PNG y PDF A4.
+- Diseño general con fondo ajustable (encuadre, tamaño, posición y opacidad), tamaño físico del cartón, cuadrícula transparente y exportación de PNG, ZIP de PNG y PDF A4.
+- Impresión directa de todos los cartones con 1, 2 o 4 por hoja; el PDF completo respeta la cantidad por página, orientación y márgenes.
 - Modo Juego manual con progreso, desmarcado, reinicio y registro de verificaciones BINGO.
 - Manifest, iconos suministrados y service worker con caché offline.
 
 ## Alcance actual
 
-La edición de estilo se aplica al proyecto completo; el editor de cada cartón por separado, categorías/géneros, recorte y posicionamiento fino de fondos, y ajuste de número de tarjetas por hoja en la impresión todavía no están implementados. La interfaz de impresión ofrece tamaño A4, orientación y márgenes. El importador CSV está pensado para filas sencillas con canción y artista.
+La edición de estilo se aplica al proyecto completo; el editor de cada cartón por separado, categorías/géneros y recorte manual de fondos todavía no están implementados. El importador CSV está pensado para filas sencillas con canción y artista.
