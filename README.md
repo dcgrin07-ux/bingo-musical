@@ -1,0 +1,37 @@
+# Bingo Musical
+
+Aplicación local en español para preparar cartones musicales y controlar un juego.
+
+## Requisitos
+
+- Node.js 20.19+ o 22.12+.
+- Navegador moderno con IndexedDB, Canvas y Service Worker.
+
+## Inicio
+
+```sh
+npm install
+npm run dev
+```
+
+Para generar y servir la versión de producción:
+
+```sh
+npm run build
+npm run preview
+```
+
+La PWA requiere servir la aplicación por HTTPS o localhost. Los datos se guardan en IndexedDB del navegador; exportá respaldos JSON para transferirlos a otro dispositivo.
+
+## Incluye
+
+- Biblioteca local de canciones con alta, edición, búsqueda, carga masiva y CSV.
+- Proyectos, duplicación y respaldo JSON.
+- Generación de combinaciones únicas, numeradas, sin repetir canciones dentro del cartón y con reparto aproximado equilibrado.
+- Diseño general con cuadrícula transparente y fondo opcional; exportación de PNG, ZIP de PNG y PDF A4.
+- Modo Juego manual con progreso, desmarcado, reinicio y registro de verificaciones BINGO.
+- Manifest, iconos suministrados y service worker con caché offline.
+
+## Alcance actual
+
+La edición de estilo se aplica al proyecto completo; el editor de cada cartón por separado, categorías/géneros, recorte y posicionamiento fino de fondos, y ajuste de número de tarjetas por hoja en la impresión todavía no están implementados. La interfaz de impresión ofrece tamaño A4, orientación y márgenes. El importador CSV está pensado para filas sencillas con canción y artista.
