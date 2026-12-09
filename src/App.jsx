@@ -3,6 +3,7 @@ import {all,put,del} from './storage';
 import JSZip from 'jszip';
 
 const uid=()=>crypto.randomUUID();
+const comb=(n,r)=>{if(r<0||r>n)return 0;r=Math.min(r,n-r);let value=1;for(let i=1;i<=r;i++)value=value*(n-r+i)/i;return Math.round(value);};
 const BASE=import.meta.env.BASE_URL;
 function App(){
  const [songs,setSongs]=useState([]),[projects,setProjects]=useState([]),[projectId,setProjectId]=useState(''),[page,setPage]=useState('Inicio'),[query,setQuery]=useState(''),[songText,setSongText]=useState(''),[singleTitle,setSingleTitle]=useState(''),[singleArtist,setSingleArtist]=useState(''),[nSongs,setNSongs]=useState(9),[nCards,setNCards]=useState(20),[message,setMessage]=useState(''),[printCount,setPrintCount]=useState('2'),[orientation,setOrientation]=useState('portrait'),[margins,setMargins]=useState('normal');
