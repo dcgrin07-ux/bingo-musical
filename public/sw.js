@@ -1,5 +1,6 @@
-const CACHE='bingo-musical-v2';
+const CACHE='bingo-musical-v3';
 const BASE=new URL('./',self.location.href);
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll([new URL('./',BASE).href,new URL('manifest.webmanifest',BASE).href,new URL('icons/bingo-musical-icon-192.png',BASE).href,new URL('icons/bingo-musical-icon-512.png',BASE).href]))));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith(caches.match(e.request).then(hit=>hit||fetch(e.request).then(r=>{if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));}return r;}).catch(()=>caches.match(new URL('./',BASE).href))));});
+const APP_URL=new URL('./',BASE).href;
+self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll([new Request(APP_URL,{cache:'reload'}),new URL('manifest.webmanifest',BASE).href,new URL('icons/bingo-musical-icon-192.png',BASE).href,new URL('icons/bingo-musical-icon-512.png',BASE).href]);await self.skipWaiting()})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)));await self.clients.claim()})()));
+self.addEventListener('fetch',event=>{const request=event.request;if(request.method!=='GET'||new URL(request.url).origin!==location.origin)return;if(request.mode==='navigate'){event.respondWith((async()=>{try{const response=await fetch(request);if(response.ok){const cache=await caches.open(CACHE);await cache.put(APP_URL,response.clone())}return response}catch{return await caches.match(APP_URL)}})());return}event.respondWith((async()=>{const cached=await caches.match(request);if(cached)return cached;try{const response=await fetch(request);if(response.ok){const cache=await caches.open(CACHE);await cache.put(request,response.clone())}return response}catch{return await caches.match(APP_URL)}})())});
