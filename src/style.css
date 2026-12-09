@@ -11,4 +11,4 @@
 @media print{.export-options,.print-config{display:none!important}}
 @media print{.print-only .bingo-card{width:100%;max-width:var(--print-card-max-width,472px)}.print-landscape.print-count-2 .print-only.card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-@media print{.print-only.card-grid{gap:4mm}}
+@media print{.print-only.card-grid{gap:4mm}.print-only .card-wrap{padding:0!important;border:0!important;border-radius:0!important;background:transparent!important}.print-count-1 .print-only .cell b{font-size:14pt;line-height:1.12}.print-count-1 .print-only .cell small{font-size:11pt}.print-count-2 .print-only .cell b{font-size:12.5pt;line-height:1.12}.print-count-2 .print-only .cell small{font-size:9.5pt}.print-count-4 .print-only .cell b{font-size:9pt;line-height:1.08}.print-count-4 .print-only .cell small{font-size:7pt}.print-only .card-number{font-size:9pt}}
