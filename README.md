@@ -23,6 +23,8 @@ npm run preview
 
 La PWA requiere servir la aplicación por HTTPS o localhost. Los datos se guardan en IndexedDB del navegador; exportá respaldos JSON para transferirlos a otro dispositivo.
 
+El repositorio está configurado para publicar en GitHub Pages con GitHub Actions cada vez que se actualiza `main`.
+
 ## Incluye
 
 - Biblioteca local de canciones con alta, edición, búsqueda, carga masiva y CSV.
