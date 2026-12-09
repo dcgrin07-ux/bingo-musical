@@ -9,3 +9,4 @@
 .bingo-card{position:relative;padding:0;overflow:hidden}.cells{position:absolute;display:grid;margin:0}.cell{min-height:0;padding:3px}.card-number{position:absolute;left:0;right:0;bottom:2%;margin:0;pointer-events:none}
 
 @media print{.export-options,.print-config{display:none!important}}
+@media print{.print-only .bingo-card{width:100%;max-width:var(--print-card-max-width,472px)}.print-landscape.print-count-2 .print-only.card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
